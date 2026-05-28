@@ -18,10 +18,18 @@ function parsePositiveInt(value: string): number {
   return parsed
 }
 
+function parsePercentUpTo2Decimals(value: string): number {
+  const parsed = Number.parseFloat(value)
+  if (Number.isNaN(parsed) || parsed < 0) return 0
+  return Math.round(parsed * 100) / 100
+}
+
 function App() {
   const [initialAmount, setInitialAmount] = useState('10000')
   const [monthlyRate, setMonthlyRate] = useState('1')
   const [monthlyContribution, setMonthlyContribution] = useState('500')
+  const [contributionGrowthPercent, setContributionGrowthPercent] =
+    useState('0')
   const [months, setMonths] = useState('24')
 
   const summary = useMemo(() => {
@@ -39,9 +47,18 @@ function App() {
       initialAmount: parseNonNegative(initialAmount),
       monthlyRatePercent: parseNonNegative(monthlyRate),
       monthlyContribution: parseNonNegative(monthlyContribution),
+      monthlyContributionGrowthPercent: parsePercentUpTo2Decimals(
+        contributionGrowthPercent,
+      ),
       months: monthCount,
     })
-  }, [initialAmount, monthlyRate, monthlyContribution, months])
+  }, [
+    initialAmount,
+    monthlyRate,
+    monthlyContribution,
+    contributionGrowthPercent,
+    months,
+  ])
 
   return (
     <div className="app">
@@ -50,7 +67,9 @@ function App() {
         <p className="subtitle">
           Simule um investimento com montante inicial, taxa mensal e aportes
           recorrentes. Os juros são aplicados sobre o saldo e, em seguida, o
-          aporte mensal é somado.
+          aporte do mês é somado. Com crescimento do aporte em 0%, o valor
+          mensal permanece fixo; com percentual positivo, cada aporte cresce em
+          relação ao do mês anterior.
         </p>
       </header>
 
@@ -58,10 +77,12 @@ function App() {
         initialAmount={initialAmount}
         monthlyRate={monthlyRate}
         monthlyContribution={monthlyContribution}
+        contributionGrowthPercent={contributionGrowthPercent}
         months={months}
         onInitialAmountChange={setInitialAmount}
         onMonthlyRateChange={setMonthlyRate}
         onMonthlyContributionChange={setMonthlyContribution}
+        onContributionGrowthPercentChange={setContributionGrowthPercent}
         onMonthsChange={setMonths}
       />
 

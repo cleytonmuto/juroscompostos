@@ -2,10 +2,12 @@ interface InvestmentFormProps {
   initialAmount: string
   monthlyRate: string
   monthlyContribution: string
+  contributionGrowthPercent: string
   months: string
   onInitialAmountChange: (value: string) => void
   onMonthlyRateChange: (value: string) => void
   onMonthlyContributionChange: (value: string) => void
+  onContributionGrowthPercentChange: (value: string) => void
   onMonthsChange: (value: string) => void
 }
 
@@ -13,10 +15,12 @@ export function InvestmentForm({
   initialAmount,
   monthlyRate,
   monthlyContribution,
+  contributionGrowthPercent,
   months,
   onInitialAmountChange,
   onMonthlyRateChange,
   onMonthlyContributionChange,
+  onContributionGrowthPercentChange,
   onMonthsChange,
 }: InvestmentFormProps) {
   return (
@@ -49,7 +53,7 @@ export function InvestmentForm({
         </label>
 
         <label className="field">
-          <span>Aporte mensal (R$)</span>
+          <span>Aporte mensal inicial (R$)</span>
           <input
             type="number"
             min={0}
@@ -58,6 +62,21 @@ export function InvestmentForm({
             value={monthlyContribution}
             onChange={(e) => onMonthlyContributionChange(e.target.value)}
             placeholder="500,00"
+          />
+        </label>
+
+        <label className="field">
+          <span>Crescimento do aporte (% ao mês)</span>
+          <input
+            type="number"
+            min={0}
+            step={0.01}
+            inputMode="decimal"
+            value={contributionGrowthPercent}
+            onChange={(e) =>
+              onContributionGrowthPercentChange(e.target.value)
+            }
+            placeholder="0,00"
           />
         </label>
 
